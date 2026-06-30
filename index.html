@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>배스킨라빈스 | Baskin Robbins Korea Clone</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="배스킨라빈스 코리아 홈페이지 클론 코딩 포트폴리오. 이달의 맛, 프로모션, 신제품 등 다양한 배라의 소식을 만나보세요.">
+  <meta name="keywords" content="배스킨라빈스, 아이스크림, 이달의맛, 배라클론, 클론코딩, 포트폴리오">
+  <!-- Fonts (Pretendard & Outfit) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TODAY'S POPUP MODAL -->
+  <div id="today-popup" class="popup-overlay">
+    <div class="popup-content">
+      <div class="popup-body">
+        <a href="#promotion">
+          <img src="https://images.unsplash.com/photo-1501443782917-cfc57388fd68?w=600&auto=format&fit=crop&q=80" alt="팝업 배너">
+          <div class="popup-text">
+            <h3>이달의 신제품 출시!</h3>
+            <p>달콤한 아이스크림과 귀여운 캐릭터의 만남</p>
+          </div>
+        </a>
+      </div>
+      <div class="popup-footer">
+        <label class="checkbox-container">
+          <input type="checkbox" id="close-today-checkbox">
+          <span class="checkmark"></span>
+          오늘 하루 보지 않기
+        </label>
+        <button id="close-popup-btn" class="close-btn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div id="search-overlay" class="search-overlay">
+    <div class="search-container">
+      <button id="search-close-btn" class="search-close-btn" aria-label="검색 닫기">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="search-box">
+        <input type="text" placeholder="제품 또는 이벤트를 검색해보세요" id="search-input">
+        <button class="search-submit-btn" aria-label="검색 제출">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="popular-keywords">
+        <h4>인기 검색어</h4>
+        <div class="keywords-list">
+          <a href="#">#민트초코</a>
+          <a href="#">#이달의맛</a>
+          <a href="#">#아이스크림케이크</a>
+          <a href="#">#블록팩</a>
+          <a href="#">#엄마는외계인</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE SIDE MENU DRAWER -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="drawer-header">
+      <div class="drawer-logo">Baskin Robbins</div>
+      <button id="drawer-close-btn" aria-label="메뉴 닫기">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="#hero">HOME</a></li>
+      <li><a href="#promotion">PROMOTION</a></li>
+      <li><a href="#new-item">NEW ITEM</a></li>
+      <li><a href="#br-play">BR PLAY</a></li>
+      <li><a href="#be-better">BE BETTER</a></li>
+      <li><a href="#br-benefit">BENEFIT</a></li>
+      <li><a href="#store">STORE</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <a href="#" class="drawer-btn">로그인</a>
+      <a href="#" class="drawer-btn highlight">회원가입</a>
+    </div>
+  </div>
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+
+  <!-- HEADER -->
+  <header id="main-header" class="main-header">
+    <div class="header-inner">
+      <h1 class="logo">
+        <a href="#" aria-label="배스킨라빈스 홈">
+          <span class="logo-text-blue">Baskin</span>
+          <span class="logo-text-pink">Robbins</span>
+        </a>
+      </h1>
+
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#promotion">Promotion</a></li>
+          <li><a href="#new-item">New Item</a></li>
+          <li><a href="#br-play">BR Play</a></li>
+          <li><a href="#be-better">Be Better</a></li>
+          <li><a href="#store">Store</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-icons">
+        <button id="search-open-btn" class="icon-btn" aria-label="검색 열기">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 21l-4.35-4.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="메뉴 열기">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a href="#" class="btn-login desktop-only">로그인</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-container">
+        <!-- Main Banner Slider (Left) -->
+        <div class="main-slider">
+          <div class="slider-wrapper" id="hero-slider-wrapper">
+            <div class="slide active">
+              <img src="https://images.unsplash.com/photo-1501443782917-cfc57388fd68?w=1200&auto=format&fit=crop&q=80" alt="슬라이드 1">
+              <div class="slide-content">
+                <span class="badge">이달의 맛</span>
+                <h2>우주의 달콤함,<br>엄마는 외계인 레디팩</h2>
+                <p>초콜릿 아이스크림 and 프레첼볼의 환상적인 하모니</p>
+                <a href="#" class="slide-link">자세히 보기</a>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=1200&auto=format&fit=crop&q=80" alt="슬라이드 2">
+              <div class="slide-content">
+                <span class="badge yellow">NEW BRAND</span>
+                <h2>달콤상큼 시원하게,<br>멜론 망고 스퀴즈</h2>
+                <p>여름 무더위를 날려버릴 리얼 생과일 샤베트</p>
+                <a href="#" class="slide-link">자세히 보기</a>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1534706936960-85aa4ec3e86b?w=1200&auto=format&fit=crop&q=80" alt="슬라이드 3">
+              <div class="slide-content">
+                <span class="badge blue">COLLABORATION</span>
+                <h2>산리오 캐릭터즈와 함께!<br>마이멜로디 케이크</h2>
+                <p>사랑스러운 마이멜로디와 함께 즐기는 특별한 날</p>
+                <a href="#" class="slide-link">자세히 보기</a>
+              </div>
+            </div>
+          </div>
+          <!-- Slider Controls -->
+          <div class="slider-controls">
+            <div class="dots-container" id="hero-dots">
+              <span class="dot active" data-index="0"></span>
+              <span class="dot" data-index="1"></span>
+              <span class="dot" data-index="2"></span>
+            </div>
+            <button id="slider-play-toggle" class="play-toggle-btn" aria-label="자동 재생 정지">
+              <svg id="play-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="display: none;">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="pause-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Side Banners (Right) -->
+        <div class="side-banners">
+          <a href="#" class="side-banner-card">
+            <div class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&auto=format&fit=crop&q=80" alt="배너 1">
+            </div>
+            <div class="card-desc">
+              <h4>해피오더 배달 혜택</h4>
+              <p>집에서 편하게 만나는 배라</p>
+            </div>
+          </a>
+          <a href="#" class="side-banner-card">
+            <div class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=400&auto=format&fit=crop&q=80" alt="배너 2">
+            </div>
+            <div class="card-desc">
+              <h4>이달의 음료 1+1</h4>
+              <p>우주라이크 쉐이크 출시 기념</p>
+            </div>
+          </a>
+          <a href="#" class="side-banner-card">
+            <div class="card-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1588244906841-d68a520c4436?w=400&auto=format&fit=crop&q=80" alt="배너 3">
+            </div>
+            <div class="card-desc">
+              <h4>아이스 케이크 20% 할인</h4>
+              <p>해피앱 스캔시 상시 적용</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMOTION SECTION -->
+    <section id="promotion" class="section promotion-section">
+      <div class="section-title-wrap">
+        <h3 class="section-title">Promotion</h3>
+        <p class="section-subtitle">배라의 다양한 혜택과 이벤트를 만나보세요</p>
+      </div>
+
+      <div class="promo-carousel-container">
+        <button id="promo-prev-btn" class="carousel-nav-btn prev-btn" aria-label="이전 프로모션">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="promo-slider-viewport">
+          <div class="promo-slider-wrapper" id="promo-slider-wrapper">
+            <!-- Promo Card 1 -->
+            <div class="promo-card">
+              <div class="promo-img">
+                <img src="https://images.unsplash.com/photo-1501443782917-cfc57388fd68?w=500&auto=format&fit=crop&q=80" alt="프로모션 1">
+              </div>
+              <div class="promo-info">
+                <span class="promo-tag pink">제휴 혜택</span>
+                <h4 class="promo-title">KT 멤버십 VVIP 초이스 파인트 무료</h4>
+                <p class="promo-date">2026.06.01 ~ 2026.06.30</p>
+              </div>
+            </div>
+            <!-- Promo Card 2 -->
+            <div class="promo-card">
+              <div class="promo-img">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&auto=format&fit=crop&q=80" alt="프로모션 2">
+              </div>
+              <div class="promo-info">
+                <span class="promo-tag blue">배달/포장</span>
+                <h4 class="promo-title">해피오더로 매주 금요일 5천원 할인</h4>
+                <p class="promo-date">2026.06.01 ~ 2026.07.31</p>
+              </div>
+            </div>
+            <!-- Promo Card 3 -->
+            <div class="promo-card">
+              <div class="promo-img">
+                <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=500&auto=format&fit=crop&q=80" alt="프로모션 3">
+              </div>
+              <div class="promo-info">
+                <span class="promo-tag yellow">신제품</span>
+                <h4 class="promo-title">싱글레귤러 구매 시 500원 추가하면 더블주니어로!</h4>
+                <p class="promo-date">2026.06.01 ~ 2026.06.15</p>
+              </div>
+            </div>
+            <!-- Promo Card 4 -->
+            <div class="promo-card">
+              <div class="promo-img">
+                <img src="https://images.unsplash.com/photo-1588244906841-d68a520c4436?w=500&auto=format&fit=crop&q=80" alt="프로모션 4">
+              </div>
+              <div class="promo-info">
+                <span class="promo-tag purple">현장 할인</span>
+                <h4 class="promo-title">현대카드 M포인트 50% 사용 가능</h4>
+                <p class="promo-date">2026.01.01 ~ 2026.12.31</p>
+              </div>
+            </div>
+            <!-- Promo Card 5 -->
+            <div class="promo-card">
+              <div class="promo-img">
+                <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=500&auto=format&fit=crop&q=80" alt="프로모션 5">
+              </div>
+              <div class="promo-info">
+                <span class="promo-tag green">환경 캠페인</span>
+                <h4 class="promo-title">다회용기 가져오면 패밀리 2천원 할인</h4>
+                <p class="promo-date">2026.05.01 ~ 2026.10.31</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="promo-next-btn" class="carousel-nav-btn next-btn" aria-label="다음 프로모션">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M9 5l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="dots-container promo-dots" id="promo-dots">
+        <!-- Dots generated dynamically in JS -->
+      </div>
+    </section>
+
+    <!-- NEW ITEM SECTION -->
+    <section id="new-item" class="section new-item-section">
+      <div class="section-title-wrap">
+        <h3 class="section-title">New Item</h3>
+        <p class="section-subtitle">새로 나온 배라의 신제품을 소개합니다</p>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=500&auto=format&fit=crop&q=80" alt="우주 라이크 봉봉">
+            <div class="hover-overlay">
+              <p>아몬드 봉봉과 엄마는 외계인이 만나 더욱 풍부하고 바삭해진 맛!</p>
+              <span class="view-detail">자세히 보기</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="category">ICE CREAM</span>
+            <h4 class="product-name">우주 라이크 봉봉</h4>
+          </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1507750549-0d1552875116?w=500&auto=format&fit=crop&q=80" alt="우주라이크 봉봉 케이크">
+            <div class="hover-overlay">
+              <p>행성 모양의 초코볼과 반짝이는 별빛이 가득한 이달의 추천 케이크</p>
+              <span class="view-detail">자세히 보기</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="category">ICE CREAM CAKE</span>
+            <h4 class="product-name">우주라이크 봉봉 케이크</h4>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=500&auto=format&fit=crop&q=80" alt="우주 라이크 봉봉 블라스트">
+            <div class="hover-overlay">
+              <p>달콤한 아몬드 초코 쉐이크와 쫀득한 바닐라 크림의 환상적 조합</p>
+              <span class="view-detail">자세히 보기</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="category">BEVERAGE</span>
+            <h4 class="product-name">우주 라이크 봉봉 블라스트</h4>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1588244906841-d68a520c4436?w=500&auto=format&fit=crop&q=80" alt="우주 라이크 봉봉 마카롱">
+            <div class="hover-overlay">
+              <p>달콤바삭한 프레첼 칩과 진한 초코 필링이 가득 채워진 아이스 디저트</p>
+              <span class="view-detail">자세히 보기</span>
+            </div>
+          </div>
+          <div class="product-info">
+            <span class="category">DESSERT</span>
+            <h4 class="product-name">우주 라이크 봉봉 마카롱</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BR PLAY SECTION -->
+    <section id="br-play" class="section br-play-section">
+      <div class="section-title-wrap">
+        <h3 class="section-title">BR Play</h3>
+        <p class="section-subtitle">배라와 함께한 당신의 다양한 의견을 듣습니다</p>
+      </div>
+
+      <div class="play-cards-grid">
+        <div class="play-card">
+          <div class="play-card-img">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&auto=format&fit=crop&q=80" alt="My Flavor List">
+          </div>
+          <div class="play-card-content">
+            <h4>My Flavor List</h4>
+            <p>내가 가장 좋아하는 맛으로 만드는 나만의 배라 플레이 리스트</p>
+            <a href="#" class="btn-play">참여하기</a>
+          </div>
+        </div>
+        <div class="play-card">
+          <div class="play-card-img">
+            <img src="https://images.unsplash.com/photo-1501443782917-cfc57388fd68?w=600&auto=format&fit=crop&q=80" alt="Plaza List">
+          </div>
+          <div class="play-card-content">
+            <h4>배라 광장</h4>
+            <p>새로운 아이디어를 나누고 배라 덕후들과 즐겁게 소통해보세요</p>
+            <a href="#" class="btn-play">놀러가기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BE BETTER SECTION -->
+    <section id="be-better" class="section be-better-section">
+      <div class="section-title-wrap">
+        <h3 class="section-title">Be Better</h3>
+        <p class="section-subtitle">배라가 사회와 함께 하는 방법, 가치 있는 같이</p>
+      </div>
+
+      <div class="better-campaign-grid">
+        <!-- Campaign 1 -->
+        <div class="campaign-card">
+          <span class="campaign-badge">Pink Farm</span>
+          <h4>핑크팜 캠페인</h4>
+          <p>국내 지역 농가와의 상생을 통해 최고의 원료를 수급하고 신선한 아이스크림을 제공합니다.</p>
+          <a href="#">더 알아보기 &rarr;</a>
+        </div>
+        <!-- Campaign 2 -->
+        <div class="campaign-card">
+          <span class="campaign-badge pink">Pink Dream</span>
+          <h4>핑크드림 캠페인</h4>
+          <p>자립준비 청년들의 독립과 꿈을 지지하며, 다양한 사회적 자원 연계와 바리스타 전문 교육을 전개합니다.</p>
+          <a href="#">더 알아보기 &rarr;</a>
+        </div>
+        <!-- Campaign 3 -->
+        <div class="campaign-card">
+          <span class="campaign-badge purple">Pink Link</span>
+          <h4>핑크링크 협력</h4>
+          <p>우수한 역량을 가진 청년 벤처 및 스타트업 기업과의 지속적인 협업 시스템을 통해 상생 성장을 도모합니다.</p>
+          <a href="#">더 알아보기 &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BR BENEFIT SECTION -->
+    <section id="br-benefit" class="br-benefit-section">
+      <div class="benefit-container">
+        <div class="benefit-header">
+          <h3>BR Benefit</h3>
+          <p>배라와 함께 다양한 혜택을 즐기세요</p>
+        </div>
+        <div class="benefit-items">
+          <a href="#" class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </div>
+            <span>해피오더 배달</span>
+          </a>
+          <a href="#" class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <span>사전 예약</span>
+          </a>
+          <a href="#" class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <span>해피포인트 적립</span>
+          </a>
+          <a href="#" class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <span>고객의 소리</span>
+          </a>
+          <a href="#" class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <span>배라 멤버십</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORE & BR WAY BANNER -->
+    <section id="store" class="store-way-section">
+      <a href="#" class="store-way-banner map-banner">
+        <div class="banner-inner">
+          <h3>Store Locator</h3>
+          <p>내 주변 가장 가까운 배스킨라빈스 매장은 어디에 있을까요?<br>달콤한 아이스크림을 오프라인 매장에서 만나보세요.</p>
+          <span class="btn-banner-link">매장 찾기</span>
+        </div>
+      </a>
+      <a href="#" class="store-way-banner story-banner">
+        <div class="banner-inner">
+          <h3>BR Way</h3>
+          <p>1985년부터 한결같이 우리 곁을 지키며 기쁨을 준<br>배스킨라빈스만의 특별하고 고유한 성장 히스토리를 알아봅니다.</p>
+          <span class="btn-banner-link">스토리 보기</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="footer-top-inner">
+        <div class="policy-links">
+          <a href="#" class="strong">개인정보처리방침</a>
+          <a href="#">이용약관</a>
+          <a href="#">안전보건경영방침</a>
+          <a href="#">고객센터</a>
+          <a href="#">윤리경영신고</a>
+        </div>
+        <div class="family-site-wrap">
+          <button id="family-site-toggle" class="family-site-btn">
+            Family Site
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul id="family-site-list" class="family-site-list">
+            <li><a href="#" target="_blank">SPC그룹</a></li>
+            <li><a href="#" target="_blank">SPC삼립</a></li>
+            <li><a href="#" target="_blank">파리바게뜨</a></li>
+            <li><a href="#" target="_blank">던킨도너츠</a></li>
+            <li><a href="#" target="_blank">해피포인트</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-middle">
+      <div class="footer-middle-inner">
+        <div class="company-info">
+          <div class="footer-logo">Baskin Robbins</div>
+          <p>비알코리아(주) 대표이사 도세호</p>
+          <p>서울특별시 서초구 백제고분로 123 (반포동, SPC빌딩)</p>
+          <p>사업자등록번호: 120-81-12345 | 통신판매업신고번호: 제 서초-9999호</p>
+          <p>고객센터: 080-555-1234 (수신자 부담) | 개인정보보호책임자: 홍길동</p>
+          <p class="copyright">&copy; 2026 BR KOREA Company. All Rights Reserved.</p>
+        </div>
+
+        <div class="sitemap-grid">
+          <div class="sitemap-column">
+            <h4>Menu</h4>
+            <ul>
+              <li><a href="#">이달의 맛</a></li>
+              <li><a href="#">아이스크림</a></li>
+              <li><a href="#">아이스크림케이크</a></li>
+              <li><a href="#">음료</a></li>
+              <li><a href="#">디저트</a></li>
+            </ul>
+          </div>
+          <div class="sitemap-column">
+            <h4>BR Play</h4>
+            <ul>
+              <li><a href="#">My Flavor List</a></li>
+              <li><a href="#">배라 광장</a></li>
+              <li><a href="#">이벤트 참여</a></li>
+            </ul>
+          </div>
+          <div class="sitemap-column">
+            <h4>BR Story</h4>
+            <ul>
+              <li><a href="#">브랜드 소개</a></li>
+              <li><a href="#">역사</a></li>
+              <li><a href="#">보도자료</a></li>
+            </ul>
+          </div>
+          <div class="sitemap-column">
+            <h4>Delivery/Store</h4>
+            <ul>
+              <li><a href="#">매장 찾기</a></li>
+              <li><a href="#">해피오더 배달</a></li>
+              <li><a href="#">사전 예약</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <div class="social-links">
+          <a href="#" aria-label="인스타그램" class="sns-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="유튜브" class="sns-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="페이스북" class="sns-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+        <div class="partnership">
+          <span>해피포인트 가맹점</span>
+          <span class="bar">|</span>
+          <span>사업자 정보 확인</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
